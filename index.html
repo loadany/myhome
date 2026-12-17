@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-cmn-Hans">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>客户端下载 - 云桌面</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #eff3f4;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 20px;
+  }
+
+  /* 顶部标题 */
+  .header { display: flex; align-items: center; gap: 14px; margin-bottom: 36px; }
+  .header h1 { color: #3392f1; font-size: 30px; font-weight: 700; letter-spacing: 2px; }
+  .header .sub { color: #666; font-size: 15px; margin-left: 6px; }
+
+  /* 下载卡片容器 */
+  .download-list {
+    width: 100%;
+    max-width: 720px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .08);
+    padding: 26px 28px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+
+  .card .icon-box {
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    background: #eaf4ff;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .card .info { flex: 1; }
+  .card .info .name { font-size: 18px; font-weight: 600; color: #222; margin-bottom: 6px; }
+  .card .info .desc { font-size: 13px; color: #888; line-height: 1.6; }
+
+  /* 下载按钮，复用现有蓝色胶囊样式 */
+  .dl-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #42a3fc;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 26px;
+    padding: 12px 26px;
+    font-size: 14px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .dl-btn:hover { background: #2f96f2; }
+
+  .footer { margin-top: 36px; color: #999; font-size: 12px; }
+
+  @media (max-width: 600px) {
+    .card { flex-wrap: wrap; }
+    .card .info { flex-basis: 100%; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ===== 顶部标题 ===== -->
+  <div class="header">
+    <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
+      <rect x="6" y="8" width="36" height="24" rx="3" stroke="#3392f1" stroke-width="3"/>
+      <path d="M16 24a6 6 0 0 1 11.5-2.2A5 5 0 0 1 31 24z" fill="#3392f1"/>
+      <line x1="24" y1="32" x2="24" y2="39" stroke="#3392f1" stroke-width="3"/>
+      <line x1="15" y1="39" x2="33" y2="39" stroke="#3392f1" stroke-width="3"/>
+    </svg>
+    <h1>云桌面</h1>
+    <span class="sub">客户端下载</span>
+  </div>
+
+  <!-- ===== 下载列表 ===== -->
+  <div class="download-list">
+
+    <!-- Windows 客户端 -->
+    <div class="card">
+      <div class="icon-box">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="#3392f1">
+          <rect x="2" y="3" width="9" height="9" rx="1"/>
+          <rect x="13" y="3" width="9" height="9" rx="1"/>
+          <rect x="2" y="13" width="9" height="9" rx="1"/>
+          <rect x="13" y="13" width="9" height="9" rx="1"/>
+        </svg>
+      </div>
+      <div class="info">
+        <div class="name">Windows 客户端</div>
+        <div class="desc">适用于 Windows 10 / 11 64 位操作系统</div>
+      </div>
+      <!-- 下载链接：把 href 替换为真实安装包地址 -->
+      <a class="dl-btn" id="dl-windows" href="#">下载</a>
+    </div>
+
+    <!-- Linux X86 桌面版 -->
+    <div class="card">
+      <div class="icon-box">
+        <svg width="28" height="28" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="11" fill="#ef6a4a"/>
+          <g fill="#fff">
+            <circle cx="12" cy="12" r="3.2"/>
+            <path d="M12 4.5l1.2 2.6 2.8.3-2.1 1.9.6 2.8-2.5-1.5-2.5 1.5.6-2.8-2.1-1.9 2.8-.3z"/>
+          </g>
+        </svg>
+      </div>
+      <div class="info">
+        <div class="name">Linux X86 客户端（桌面版）</div>
+        <div class="desc">适用于 X86_64 架构的 Linux 桌面发行版</div>
+      </div>
+      <!-- 下载链接：把 href 替换为真实安装包地址 -->
+      <a class="dl-btn" id="dl-linux-x86" href="#">下载</a>
+    </div>
+
+    <!-- Linux ARM 桌面版 -->
+    <div class="card">
+      <div class="icon-box">
+        <svg width="28" height="28" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="11" fill="#ef6a4a"/>
+          <g fill="#fff">
+            <circle cx="12" cy="12" r="3.2"/>
+            <path d="M12 4.5l1.2 2.6 2.8.3-2.1 1.9.6 2.8-2.5-1.5-2.5 1.5.6-2.8-2.1-1.9 2.8-.3z"/>
+          </g>
+        </svg>
+      </div>
+      <div class="info">
+        <div class="name">Linux ARM 客户端（桌面版）</div>
+        <div class="desc">适用于 ARM64（aarch64）架构的 Linux 桌面发行版</div>
+      </div>
+      <!-- 下载链接：把 href 替换为真实安装包地址 -->
+      <a class="dl-btn" id="dl-linux-arm" href="#">下载</a>
+    </div>
+
+  </div>
+
+  <div class="footer">如在下载或安装过程中遇到问题，请联系系统管理员</div>
+
+  <!--
+    ===== 下载链接配置（在这里统一替换为真实地址即可）=====
+    把下面三个 # 改成实际安装包的下载地址，例如：
+    windows:  "/download/windows-client.exe"
+    linuxX86: "/download/linux-x86-desktop.tar.gz"
+    linuxArm: "/download/linux-arm-desktop.tar.gz"
+  -->
+  <script>
+    var DOWNLOAD_LINKS = {
+      windows:  "#",
+      linuxX86: "#",
+      linuxArm: "#"
+    };
+
+    document.getElementById('dl-windows').href  = DOWNLOAD_LINKS.windows;
+    document.getElementById('dl-linux-x86').href = DOWNLOAD_LINKS.linuxX86;
+    document.getElementById('dl-linux-arm').href  = DOWNLOAD_LINKS.linuxArm;
+  </script>
+
+</body>
+</html>
